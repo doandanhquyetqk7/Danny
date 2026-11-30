@@ -10,12 +10,12 @@
     <ApplicationIcon>QDND.ico</ApplicationIcon>
     <AssemblyName>Danny</AssemblyName>
     <RootNamespace>NetSecTool</RootNamespace>
-    <Product>Danny ver5.7 - Trợ lý Công nghệ Thông tin</Product>
-    <AssemblyTitle>Danny ver5.7 - Trợ lý Công nghệ Thông tin</AssemblyTitle>
+    <Product>Danny ver5.7.122026 - Trợ lý Công nghệ Thông tin</Product>
+    <AssemblyTitle>Danny ver5.7.122026 - Trợ lý Công nghệ Thông tin</AssemblyTitle>
     <Company>Bộ Chỉ huy Quân sự tỉnh Lâm Đồng</Company>
-    <Version>5.7.0</Version>
-    <FileVersion>5.7.0.0</FileVersion>
-    <AssemblyVersion>5.7.0.0</AssemblyVersion>
+    <Version>5.7.122</Version>
+    <FileVersion>5.7.122.0</FileVersion>
+    <AssemblyVersion>5.7.122.0</AssemblyVersion>
     <!--
       Pin InformationalVersion thu cong de ProductVersion khong bi gan
       hash commit (SDK mac dinh sinh "5.7.0+<sha>"). Neu dung hash, moi
@@ -23,7 +23,7 @@
       + upload lai asset (mat ~15 phút moi lan).
       Ban nay giu phien ban co dinh -> build bao gio cung dung version.
     -->
-    <InformationalVersion>5.7.0</InformationalVersion>
+    <InformationalVersion>5.7.122026</InformationalVersion>
     <!--
       IncludeSourceRevisionInInformationalVersion=false: mac dinh cua .NET SDK
       tu ghep SourceRevisionId (hash commit) vao cuoi InformationalVersion,
@@ -128,6 +128,29 @@
   -->
   <ItemGroup>
     <None Include="Resources\rules\forensic-rules.json" Link="tools\rules\forensic-rules.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
+  <!--
+    ============================================================
+    VER5.7.122026 - KHO DRIVER OFFLINE (cho tab "CAI MAY IN 1 CHAM")
+
+    manifest.json + watchlist.json duoc dat o thu muc goc cua ban
+    phan phoi (khong phai trong tools/). Nguoi dung van hanh co the
+    sua tay them/bot driver ma KHONG can bien dich lai.
+
+    Luu y: cac file driver that (.inf/.cat/.dll/.sys) KHONG duoc
+    embed - nguoi dung tu them vao thu muc Drivers\<id>\ va cap
+    nhat truong "sha256" trong manifest.json.
+  -->
+  <ItemGroup>
+    <None Include="Resources\printer\manifest.json" Link="manifest.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+    <None Include="Resources\printer\watchlist.json" Link="watchlist.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </None>

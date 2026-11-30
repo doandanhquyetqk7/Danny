@@ -37,8 +37,8 @@ $ErrorActionPreference = 'Stop'
 # =====================================================================
 $Root        = $PSScriptRoot
 $Project     = Join-Path $Root 'NetSecTool\NetSecTool.csproj'
-$Version     = '5.7'                                   # ten phien ban trong ten file
-$AsmVersion  = '5.7.0'                                # AssemblyVersion trong .csproj
+$Version     = '5.7.122026'                            # ten phien ban trong ten file
+$AsmVersion  = '5.7.122'                               # AssemblyVersion trong .csproj
 $ProductName = "Danny-ver$Version"
 $ReleaseDir  = Join-Path $Root $ProductName
 $DistDir     = Join-Path $Root 'dist'
@@ -181,8 +181,28 @@ phan "Du lieu nguoi dung" (robocopy).
 '@ | Set-Content -Path (Join-Path $acronisOut 'README.txt') -Encoding UTF8
 Write-Ok 'tools\acronis\ (placeholder)'
 
+# --- 5c-bis. KHO DRIVER OFFLINE (tab "CAI MAY IN 1 CHAM") ---
+# manifest.json + watchlist.json dat O THU MUC GOC ban phat hanh (khong
+# phai trong tools/) - nguoi van hanh sua tay them/bot driver ma KHONG
+# can bien dich lai.
+# Cac file driver that (.inf/.cat/.dll/.sys) KHONG embed - nguoi dung tu
+# them vao thu muc Drivers\<id>\ va cap nhat truong "sha256".
+foreach ($pf in @('manifest.json', 'watchlist.json')) {
+    $src = Join-Path $resRoot "printer\$pf"
+    if (Test-Path $src) {
+        Copy-Item $src $ReleaseDir -Force
+        Write-Ok $pf
+    } else { Write-Warn "thieu Resources\printer\$pf" }
+}
+
+# Tao cac thu muc canh ban cua kho driver
+foreach ($d in @('Drivers', 'Archive', 'Staging', 'Logs')) {
+    New-Item -ItemType Directory -Force -Path (Join-Path $ReleaseDir $d) | Out-Null
+}
+Write-Ok 'Drivers\ Archive\ Staging\ Logs\'
+
 # --- 5d. tai lieu ---
-foreach ($doc in @('README.md', 'CHANGELOG.md', 'HUONG-DAN-SU-DUNG.md')) {
+foreach ($doc in @('README.md', 'CHANGELOG.md', 'HUONG-DAN-SU-DUNG.md', 'HUONG-DAN-CAI-MAY-IN-1-CHAM.md')) {
     $src = Join-Path $Root $doc
     if (Test-Path $src) {
         Copy-Item $src $ReleaseDir -Force

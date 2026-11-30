@@ -322,6 +322,14 @@ namespace NetSecTool
                 Padding = new Padding(10)
             };
 
+            // --- Ver5.7.122026: tab moi "CAI MAY IN 1 CHAM" ---
+            var tabPrinter = new TabPage("  CÀI MÁY IN 1 CHẠM  ")
+            {
+                BackColor = ClrBg,
+                Font = new Font("Segoe UI", 9f),
+                Padding = new Padding(10)
+            };
+
             // An bang goi y cua o tim kiem khi nguoi dung doi tab
             tabs.SelectedIndexChanged += (s, e) =>
             {
@@ -338,6 +346,7 @@ namespace NetSecTool
             tabs.TabPages.Add(tabUncover);
             tabs.TabPages.Add(tabBackup);
             tabs.TabPages.Add(tabForensic);
+            tabs.TabPages.Add(tabPrinter);
 
             BuildDiagTab(tabDiag);
             BuildUsbTab(tabUsb);
@@ -348,6 +357,13 @@ namespace NetSecTool
             BuildUncoverTab(tabUncover);
             BuildBackupTab(tabBackup);
             BuildForensicTab(tabForensic);
+            BuildPrinterTab(tabPrinter);
+
+            // Tai kho driver offline khi mo tab may in
+            tabs.SelectedIndexChanged += (s, e) =>
+            {
+                if (tabs.SelectedTab == tabPrinter) LoadPrintDrivers();
+            };
 
             return tabs;
         }

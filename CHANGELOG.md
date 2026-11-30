@@ -1,3 +1,81 @@
+# CHANGELOG — Danny ver5.7.122026
+
+**Ngày phát hành:** 30/11/2026
+**Phiên bản nền:** `v5.7.0` (Danny-ver5.7) — tag `v5.7.0`
+**Phiên bản này:** `Danny-ver5.7.122026` (Assembly version `5.7.122.0`)
+
+> Trợ lý Công nghệ Thông tin — Trung tá Đoàn Danh Quyết
+> Bộ Chỉ huy Quân sự tỉnh Lâm Đồng
+
+> ⚠️ Bản này **bổ sung** tính năng mới, **không sửa / không xóa / không ảnh hưởng**
+> bất kỳ chức năng nào của `v5.7.0`.
+
+---
+
+## 0. Danny ver5.7.122026 — Tab "CÀI MÁY IN 1 CHẠM"
+
+### 0.1. Tổng quan
+
+Bổ sung **01 tab chức năng mới** — **`CÀI MÁY IN 1 CHẠM`** — gồm 4 module
+theo đặc tả, hoạt động **100% offline** trên máy quân sự cách ly Internet:
+
+| # | Module | Chức năng | Cần Internet |
+|---|--------|-----------|--------------|
+| 1 | Auto-Detection | Nhận diện máy in USB (WMI `Win32_PnPEntity`) + máy in LAN (TCP 9100 + SNMP v2c) | Không |
+| 2 | Silent Installation | Integrity check SHA-256 → `pnputil` → đăng ký Spooler → tạo cổng/máy in | Không |
+| 3 | LAN Auto-Fixer | Sửa `0x0000011b` / `0x00000709` / `0x00000040` + Rollback Registry | Không |
+| 4 | Repository Updater | Tải từ Microsoft Update Catalog → Security Gate → đóng gói delta | **Có** |
+
+### 0.2. Tệp mới
+
+| Tệp | Mô tả |
+|-----|--------|
+| `NetSecTool/PrinterSetup/DriverManifest.cs` | Model `manifest.json` (mapping snake_case ↔ C#) |
+| `NetSecTool/PrinterSetup/Watchlist.cs` | Model `watchlist.json` (hỗ trợ `auto_update`, `pin_version`) |
+| `NetSecTool/PrinterSetup/DriverStore.cs` | Quản lý kho driver offline: đọc/ghi JSON, tìm driver theo HardwareID / SNMP keyword |
+| `NetSecTool/PrinterSetup/PrinterDetector.cs` | Module 1 — nhận diện USB (WMI) + quét LAN đa luồng |
+| `NetSecTool/PrinterSetup/SnmpClient.cs` | Client **SNMP v1/v2c viết thuần C#** (không cần thư viện ngoài) — đọc `hrDeviceDescr` / `sysDescr` |
+| `NetSecTool/PrinterSetup/DriverInstaller.cs` | Module 2 — SHA-256 integrity check + cài driver silent 3 bước |
+| `NetSecTool/PrinterSetup/LanPrintFixer.cs` | Module 3 — backup Registry, sửa 4 nhánh Registry, dịch vụ, firewall, `cmdkey`, rollback |
+| `NetSecTool/PrinterSetup/DriverRepositoryUpdater.cs` | Module 4 — Catalog fetch, `expand.exe`, version diff, Authenticode + Defender gate, đóng gói delta |
+| `NetSecTool/PrinterSetup/PrinterSetupService.cs` | Bộ điều phối 4 module |
+| `NetSecTool/Form1.PrinterTab.cs` | Khung tab + khai báo control |
+| `NetSecTool/Form1.PrinterTab.Panels.cs` | Panel điều khiển (lưới 6 cột) |
+| `NetSecTool/Form1.PrinterTab.Panels2.cs` | 2 bảng kết quả + panel log + hàng nút |
+| `NetSecTool/Form1.PrinterTab.Logic.cs` | Xử lý sự kiện cho toàn bộ tab |
+| `NetSecTool/Resources/printer/manifest.json` | Mẫu kho driver — 7 dòng (1 USB dedicated + 6 LAN universal) |
+| `NetSecTool/Resources/printer/watchlist.json` | Mẫu danh sách theo dõi — kèm cờ `auto_update: false` cho Canon LBP2900 |
+
+### 0.3. Tệp sửa đổi
+
+| Tệp | Thay đổi |
+|-----|----------|
+| `NetSecTool/Form1.cs` | Thêm `tabPrinter` vào `BuildTabs()`, gọi `BuildPrinterTab()`, nạp `manifest.json` khi mở tab. **Không sửa logic tab cũ.** |
+| `NetSecTool/Program.cs` | Thêm 6 lệnh CLI: `--print-detect`, `--print-install`, `--print-verify`, `--print-fix-lan`, `--print-rollback`, `--print-update-repo` |
+| `NetSecTool/NetSecTool.csproj` | Version → `5.7.122`; copy `manifest.json` / `watchlist.json` ra thư mục phát hành |
+| `NetSecTool/app.manifest` | **Không đổi** — vẫn giữ `requireAdministrator` |
+
+### 0.4. CLI mới
+
+```bash
+Danny.exe --print-detect --ip-start 192.168.1.1 --ip-end 192.168.1.254
+Danny.exe --print-install --driver ricoh_pcl6_uni_x64 --ip 192.168.1.50
+Danny.exe --print-verify
+Danny.exe --print-fix-lan --server-ip 192.168.1.50 --user admin --pass "***"
+Danny.exe --print-rollback [Backup_Registry_*.reg]
+Danny.exe --print-update-repo
+```
+
+### 0.5. Tài liệu
+
+| Tệp | Nội dung |
+|-----|----------|
+| `HUONG-DAN-CAI-MAY-IN-1-CHAM.md` | Hướng dẫn đầy đủ: cấu trúc kho, từng bước thao tác, thêm driver mới, xử lý sự cố |
+
+> Chi tiết kỹ thuật đầy đủ: xem [`HUONG-DAN-CAI-MAY-IN-1-CHAM.md`](HUONG-DAN-CAI-MAY-IN-1-CHAM.md)
+
+---
+
 # CHANGELOG — Danny ver5.7
 
 **Ngày phát hành:** 22/11/2026
