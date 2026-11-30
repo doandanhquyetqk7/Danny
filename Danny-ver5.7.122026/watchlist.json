@@ -1,0 +1,89 @@
+[
+  {
+    "id": "canon_lbp2900_x64",
+    "name": "Canon LBP2900",
+    "group": "USB_Dedicated",
+    "arch": "x64",
+    "search_keyword": "Canon LBP2900",
+    "hardware_ids": [
+      "USBPRINT\\CANONLBP2900",
+      "USB\\VID_04A9&PID_2676"
+    ],
+    "direct_url": "",
+    "auto_update": false,
+    "pin_version": "01/01/2015,1.0.0.0",
+    "note": "KHONG cap nhat tu dong. Dong may pho bien trong don vi, driver hien tai chay on dinh. Chi cap nhat khi co lenh thu cong va kiem duyet ky."
+  },
+  {
+    "id": "ricoh_pcl6_uni_x64",
+    "name": "Ricoh PCL6 Universal Driver",
+    "group": "LAN_Universal",
+    "arch": "x64",
+    "search_keyword": "Ricoh PCL6 Universal Driver",
+    "hardware_ids": [],
+    "direct_url": "",
+    "auto_update": true,
+    "pin_version": "",
+    "note": "Tim tren Microsoft Update Catalog theo ten. Cap nhat phai qua Security Gate (chu ky so .cat Valid + quet Defender)."
+  },
+  {
+    "id": "hp_universal_pcl6_x64",
+    "name": "HP Universal Printing PCL6",
+    "group": "LAN_Universal",
+    "arch": "x64",
+    "search_keyword": "HP Universal Printing PCL6",
+    "hardware_ids": [],
+    "direct_url": "",
+    "auto_update": true,
+    "pin_version": "",
+    "note": "Driver Universal nen dung chung cho moi may in HP LAN."
+  },
+  {
+    "id": "canon_generic_pcl6_x64",
+    "name": "Canon Generic Plus PCL6",
+    "group": "LAN_Universal",
+    "arch": "x64",
+    "search_keyword": "Canon Generic Plus PCL6",
+    "hardware_ids": [],
+    "direct_url": "",
+    "auto_update": true,
+    "pin_version": "",
+    "note": "Driver Universal cho may in/copy Canon LAN."
+  },
+  {
+    "id": "konica_minolta_pcl6_x64",
+    "name": "Konica Minolta PCL6 Universal",
+    "group": "LAN_Universal",
+    "arch": "x64",
+    "search_keyword": "Konica Minolta Universal Print Driver",
+    "hardware_ids": [],
+    "direct_url": "",
+    "auto_update": true,
+    "pin_version": "",
+    "note": "Driver Universal cho may photocopy Konica Minolta LAN."
+  },
+  {
+    "id": "xerox_pcl6_x64",
+    "name": "Xerox WorkCentre PCL6",
+    "group": "LAN_Universal",
+    "arch": "x64",
+    "search_keyword": "Xerox WorkCentre PCL6",
+    "hardware_ids": [],
+    "direct_url": "",
+    "auto_update": true,
+    "pin_version": "",
+    "note": "Driver Universal cho may in/copy Xerox LAN."
+  },
+  {
+    "id": "toshiba_pcl6_x64",
+    "name": "Toshiba e-STUDIO PCL6",
+    "group": "LAN_Universal",
+    "arch": "x64",
+    "search_keyword": "Toshiba e-STUDIO PCL6",
+    "hardware_ids": [],
+    "direct_url": "",
+    "auto_update": true,
+    "pin_version": "",
+    "note": "Driver Universal cho may photocopy Toshiba e-STUDIO LAN."
+  }
+]

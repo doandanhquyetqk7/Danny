@@ -1,0 +1,132 @@
+[
+  {
+    "id": "canon_lbp2900_x64",
+    "name": "Canon LBP2900",
+    "group": "USB_Dedicated",
+    "arch": "x64",
+    "connection": "USB",
+    "driver_ver": "01/01/2015,1.0.0.0",
+    "hardware_ids": [
+      "USBPRINT\\CANONLBP2900",
+      "USB\\VID_04A9&PID_2676"
+    ],
+    "inf_path": "Drivers\\Canon_LBP2900_x64\\CNAB4STK.INF",
+    "driver_model_name": "Canon LBP2900",
+    "printer_name": "Canon LBP2900",
+    "sha256": "",
+    "note": "Driver rieng cho may in USB Canon LBP2900. KHONG cap nhat tu dong - dong may cu dang chay on dinh (auto_update=false trong watchlist.json). Khi them file driver that, dat SHA-256 cua file .inf vao truong sha256 de bat buoc kiem tra toan ven."
+  },
+  {
+    "id": "ricoh_pcl6_uni_x64",
+    "name": "Ricoh PCL6 Universal Driver",
+    "group": "LAN_Universal",
+    "arch": "x64",
+    "connection": "LAN",
+    "driver_ver": "05/10/2025,4.36.0.0",
+    "snmp_keywords": [
+      "RICOH",
+      "Aficio",
+      "MP 5055",
+      "IM 4000"
+    ],
+    "inf_path": "Drivers\\Ricoh_MP5055_Universal\\oemsetup.inf",
+    "driver_model_name": "RICOH PCL6 UniversalDriver V4.36",
+    "printer_name": "Ricoh MP 5055",
+    "sha256": "",
+    "note": "Driver PCL6 Universal cho may photocopy/may in LAN Ricoh. Phu hop voi moi thiet bi in chuan (RAW 9100 + SNMP). Cap nhat duoc tu dong tim tren Microsoft Update Catalog."
+  },
+  {
+    "id": "hp_universal_pcl6_x64",
+    "name": "HP Universal Printing PCL6",
+    "group": "LAN_Universal",
+    "arch": "x64",
+    "connection": "LAN",
+    "driver_ver": "01/01/2024,61.290.1.25287",
+    "snmp_keywords": [
+      "HP ",
+      "LaserJet",
+      "OfficeJet",
+      "HP LaserJet Pro",
+      "HP Color LaserJet"
+    ],
+    "inf_path": "Drivers\\HP_Universal_PCL6_x64\\hpcu270u.inf",
+    "driver_model_name": "HP LaserJet Pro MFP",
+    "printer_name": "HP LaserJet",
+    "sha256": "",
+    "note": "Driver HP Universal Printing PCL6 cho may in HP LAN. Cap nhat duoc tu dong."
+  },
+  {
+    "id": "canon_generic_pcl6_x64",
+    "name": "Canon Generic Plus PCL6",
+    "group": "LAN_Universal",
+    "arch": "x64",
+    "connection": "LAN",
+    "driver_ver": "01/01/2024,4.0.0.0",
+    "snmp_keywords": [
+      "Canon",
+      "imageRUNNER",
+      "LBP",
+      "i-SENSYS"
+    ],
+    "inf_path": "Drivers\\Canon_Generic_PCL6_x64\\CNIJPR1.inf",
+    "driver_model_name": "Canon Generic Plus PCL6",
+    "printer_name": "Canon",
+    "sha256": "",
+    "note": "Driver Canon Universal PCL6 cho may in/copy Canon LAN. Cap nhat duoc tu dong."
+  },
+  {
+    "id": "konica_minolta_pcl6_x64",
+    "name": "Konica Minolta PCL6 Universal",
+    "group": "LAN_Universal",
+    "arch": "x64",
+    "connection": "LAN",
+    "driver_ver": "01/01/2024,3.2.0.0",
+    "snmp_keywords": [
+      "KONICA MINOLTA",
+      "Konica",
+      "bizhub",
+      "C3Series"
+    ],
+    "inf_path": "Drivers\\Konica_Minolta_PCL6_x64\\kmbtinf.inf",
+    "driver_model_name": "KONICA MINOLTA bizhub C3 Series PCL6",
+    "printer_name": "Konica Minolta bizhub",
+    "sha256": "",
+    "note": "Driver Konica Minolta PCL6 Universal cho may photocopy LAN. Cap nhat duoc tu dong."
+  },
+  {
+    "id": "xerox_pcl6_x64",
+    "name": "Xerox WorkCentre PCL6",
+    "group": "LAN_Universal",
+    "arch": "x64",
+    "connection": "LAN",
+    "driver_ver": "01/01/2024,2.0.0.0",
+    "snmp_keywords": [
+      "Xerox",
+      "WorkCentre",
+      "Phaser"
+    ],
+    "inf_path": "Drivers\\Xerox_PCL6_x64\\x64\\Xerox_WorkCentre.inf",
+    "driver_model_name": "Xerox WorkCentre PCL6",
+    "printer_name": "Xerox WorkCentre",
+    "sha256": "",
+    "note": "Driver Xerox WorkCentre PCL6 cho may in/copy Xerox LAN. Cap nhat duoc tu dong."
+  },
+  {
+    "id": "toshiba_pcl6_x64",
+    "name": "Toshiba e-STUDIO PCL6",
+    "group": "LAN_Universal",
+    "arch": "x64",
+    "connection": "LAN",
+    "driver_ver": "01/01/2023,1.0.0.0",
+    "snmp_keywords": [
+      "TOSHIBA",
+      "e-STUDIO",
+      "eSTUDIO"
+    ],
+    "inf_path": "Drivers\\Toshiba_eSTUDIO_PCL6_x64\\tse.inf",
+    "driver_model_name": "TOSHIBA e-STUDIO PCL6",
+    "printer_name": "Toshiba e-STUDIO",
+    "sha256": "",
+    "note": "Driver Toshiba e-STUDIO PCL6 cho may photocopy LAN. Cap nhat duoc tu dong."
+  }
+]
